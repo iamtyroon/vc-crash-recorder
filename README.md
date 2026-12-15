@@ -28,9 +28,24 @@ While the game runs, create an empty `CrashLogs\force_report.txt`. A `TEST REPOR
 
 `build.cmd` (needs [Zig](https://ziglang.org)). Any 32-bit Windows C compiler works.
 
+## Will it work on my build?
+
+**Built and tested on one setup only.** Vice City **v1.0** (Xbox / Game Pass install, exe `Vice City.exe`), not stock:
+
+- exe patched large-address-aware (up to 4 GB address space)
+- ASI loader via `ddraw.dll` + `DINPUT8.DLL`, plugins in `scripts\`
+- Mod Loader, CLEO 2.2.0 with several custom scripts
+- III.VC.SA Limit Adjuster set to unlimited, larger draw distance
+- Modern VC Trainer (~16 game hooks), Miles audio (`Mss32.dll` / `Drivers.asi`)
+
+On other builds:
+
+- The crash report (exception, module + offset, registers, backtrace, minidump, modules, memory) is generic 32-bit Windows code and should work on any 32-bit Vice City that loads ASI plugins. Verified only on the setup above.
+- **Player position** reads `CWorld::Players` at `0x94AD28`, **v1.0 only**. Checked against the trainer overlay on my build. Elsewhere it shows `pos n/a` (reads are validated, so this is harmless).
+- Not for the Definitive Edition or mobile.
+
 ## Limits
 
-- **v1.0 only.** The player position comes from `CWorld::Players` at `0x94AD28`, recalled from community reverse-engineering and **not yet verified in a running game**. If `recorder.log` never shows a position, that address is wrong for your build; everything else is build-independent.
 - Reports are written at first chance, before the game decides whether to handle the exception. If the game keeps running after a report, it handled it. At most 5 reports per session.
 - The crash site can be the victim of earlier memory corruption. The samples show what happened before it.
 
