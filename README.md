@@ -16,6 +16,13 @@ Each fatal exception writes to `CrashLogs\` in the game folder:
 
 It only installs a vectored exception handler and one sampling thread. It does not patch or hook the game.
 
+## Examples
+
+- [`examples/sample_crash_report.txt`](examples/sample_crash_report.txt): **sample** of what a crash report looks like. Illustrative; values adapted from a real crash in ModLoader's log, not a report this plugin captured.
+- [`examples/real_recorder_log.png`](examples/real_recorder_log.png): a real `recorder.log` from the tested setup.
+
+![sample report](examples/sample_report.png)
+
 ## Install
 
 Copy `CrashRecorder.asi` into the game's `scripts\` folder (needs an ASI loader).

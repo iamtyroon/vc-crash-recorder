@@ -1,0 +1,41 @@
+== SAMPLE REPORT (illustrative; values adapted from a real crash in modloader.log) ==
+== EXCEPTION (if the game keeps running, the game handled it)  2026-12-15 12:55:36 ==
+Exception 0xC0000005 at 0x0040E439 in Vice City.exe +0xE439
+Access violation READING address 0x00000026
+EAX 00782A00 EBX 00000016 ECX FFFFFFFF EDX 000000FE
+ESI 00000000 EDI 00000000 EBP FFFFFFEC ESP 001AF39C EIP 0040E439
+
+-- Backtrace (stack scan, return-address candidates; may include stale entries) --
+  [esp+02C] 0x6BBE2ECA  Drivers.asi +0x2ECA
+  [esp+048] 0x6BBE4630  Drivers.asi +0x4630
+  [esp+09C] 0x6BBE34A3  Drivers.asi +0x34A3
+  [esp+0DC] 0x6BBE5E15  Drivers.asi +0x5E15
+  [esp+100] 0x6BBE3EFB  Drivers.asi +0x3EFB
+  [esp+200] 0x6BBE39FE  Drivers.asi +0x39FE
+  [esp+254] 0x6B7D4DD5  Mssdh3sx.asi +0x4DD5
+  [esp+294] 0x6B7D9DF5  Mssdh3sx.asi +0x9DF5
+
+-- Memory --
+Free virtual address space: 1486 MB of 4095 MB (32-bit limit; low = out-of-memory crashes)
+Free RAM: 7399 MB
+
+-- Last samples, oldest first (sec before crash | player x y z | free addr-space MB | module count) --
+  - 4 s | -1028.3 -851.9 13.3 | 1491 | 61
+  - 3 s | -1028.3 -851.9 13.3 | 1489 | 61
+  - 2 s | -1031.0 -850.2 13.3 | 1487 | 61
+  - 1 s | -1034.6 -848.8 13.3 | 1486 | 61
+  - 0 s | -1038.1 -847.5 13.3 | 1486 | 61
+
+-- Loaded modules --
+  0x00400000   3072 KB  Vice City.exe
+  0x6BBE0000    164 KB  Drivers.asi
+  0x6B7D0000    420 KB  Mssdh3sx.asi
+  0x6DAD0000    657 KB  modloader.asi
+  0x6C100000    271 KB  CrashRecorder.asi
+  0x6C500000   1400 KB  VCTrainer.asi
+
+-- cleo.log tail --
+Loaded script "parkour" from "cleo\parkour.cs"
+Allocated memory for script: "cleo\swim.cs", 2288
+Loaded script "swim.cs" from "cleo\swim.cs"
+--Game Init--
